@@ -1,0 +1,24 @@
+{
+  "name": "medlabs",
+  "version": "0.2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "build": "next build --webpack",
+    "package": "node scripts/package-worker.mjs",
+    "test": "node scripts/test-queue.mjs && node scripts/test-export.mjs",
+    "check": "node --check worker/requests.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1",
+    "sharp": "0.35.6"
+  }
+}
