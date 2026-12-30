@@ -4,3 +4,9 @@ out/
 *.log
 
 dist/
+
+.openai/
+.env*
+*.sqlite*
+*.db
+proofs/
