@@ -1,3 +1,44 @@
-import {SiteLink} from "../site-nav";
-export const metadata={title:"About medlabs | Fictional pharmacy test site"};
-export default function About(){return <main className="public-main about-main"><section className="about-lead"><p className="eye">ABOUT MEDLABS</p><h1>A neighbourhood chemist concept.</h1><p className="lead">medlabs is a fictional independent chemist, designed around clear branch information and a straightforward enquiry process. It is not a real pharmacy or a diagnostic service.</p></section><div className="about-grid"><section className="paper"><h2>Demonstration branches</h2><dl><dt>Chandigarh</dt><dd>Sector 22 · 24-hour demo branch</dd><dt>Karnal</dt><dd>Sector 7 · 24-hour demo branch</dd></dl><SiteLink to="/home/">Choose a branch</SiteLink></section><section className="paper"><h2>What this site does</h2><p>Guests can try medicine availability and symptoms enquiries. A demo account unlocks sample prescriptions and lab appointment requests. The Staff demo lets you review and close those requests.</p><p>No one monitors this site for patient concerns. It does not diagnose symptoms, offer medical advice, sell medicines or accept real prescriptions or payments.</p><SiteLink to="/home/#requests">Open Saved requests</SiteLink></section></div><section id="privacy" className="paper" aria-labelledby="privacy-title"><h2 id="privacy-title">Demo privacy</h2><p>ChatGPT sign-in controls access. Each saved request is linked to your site account and stores only the chosen demo branch and sample scenario, its reference, status and timestamps. Lab examples also store the sample slot, and the Staff demo records status and role-label changes. The demo account session expires after one hour. Do not enter real names, contact details, medical information or files.</p></section></main>}
+"use client";
+import { brand } from "../config";
+import { Page, Branches, Delivery } from "../sections";
+import { useShop } from "../frame";
+import { Shop } from "../page";
+export default function About() {
+  const { t } = useShop();
+  return (
+    <Page title={t("About", "परिचय", "ਜਾਣ-ਪਛਾਣ") + " " + brand}>
+      <div className="split">
+        <div>
+          <h2>
+            {t(
+              "Two counters, day and night",
+              "दो शाखाएँ, दिन-रात",
+              "ਦੋ ਸ਼ਾਖਾਵਾਂ, ਦਿਨ-ਰਾਤ",
+            )}
+          </h2>
+          <p>
+            {brand}{" "}
+            {t(
+              "is an independent neighbourhood chemist serving Chandigarh and Karnal. Walk in with a prescription, ask about a particular pack size or bring the model number of a device you use at home.",
+              "चंडीगढ़ और करनाल में एक स्थानीय केमिस्ट है। पर्चा, पैक का आकार या उपकरण का मॉडल लेकर आएँ।",
+              "ਚੰਡੀਗੜ੍ਹ ਅਤੇ ਕਰਨਾਲ ਦਾ ਸਥਾਨਕ ਕੈਮਿਸਟ ਹੈ। ਪਰਚੀ, ਪੈਕ ਦਾ ਆਕਾਰ ਜਾਂ ਉਪਕਰਣ ਦਾ ਮਾਡਲ ਲਿਆਓ।",
+            )}
+          </p>
+          <h3>
+            {t("What the counter checks", "काउंटर पर जाँच", "ਕਾਊਂਟਰ ’ਤੇ ਜਾਂਚ")}
+          </h3>
+          <p>
+            {t(
+              "Stock is checked separately at each branch. If a strength is unclear or a pack is missing, the pharmacist will raise it before you agree to a price. No automatic substitutions.",
+              "हर शाखा का स्टॉक अलग है। अस्पष्ट पर्चे पर पहले पुष्टि होगी। दवा अपने आप नहीं बदली जाएगी।",
+              "ਹਰ ਸ਼ਾਖਾ ਦਾ ਸਟਾਕ ਵੱਖਰਾ ਹੈ। ਅਸਪਸ਼ਟ ਪਰਚੀ ਦੀ ਪਹਿਲਾਂ ਪੁਸ਼ਟੀ ਹੋਵੇਗੀ। ਦਵਾਈ ਆਪਣੇ ਆਪ ਨਹੀਂ ਬਦਲੀ ਜਾਵੇਗੀ।",
+            )}
+          </p>
+        </div>
+        <Shop />
+      </div>
+      <Branches />
+      <Delivery />
+    </Page>
+  );
+}

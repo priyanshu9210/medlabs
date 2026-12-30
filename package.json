@@ -10,15 +10,23 @@
     "build": "next build --webpack",
     "package": "node scripts/package-worker.mjs",
     "test": "node scripts/test-queue.mjs && node scripts/test-export.mjs",
-    "check": "node --check worker/requests.mjs"
+    "check": "node --check worker/requests.mjs",
+    "start": "node scripts/preview.mjs",
+    "standees": "node scripts/print.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "lucide-react": "^1.97.0",
     "next": "16.5.3",
+    "qrcode": "^1.5.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "jsqr": "^1.4.0",
     "playwright-core": "1.61.1",
+    "prettier": "^3.10.3",
     "sharp": "0.35.6"
-  }
+  },
+  "type": "module"
 }
